@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>你适合靠什么赚钱？天赋职业测试</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#fffaf0; --bg2:#fff3df; --card:#fffdf8; --ink:#3d2b1f; --soft:#8a7460;
+        --line:#ecdcc4; --accent:#e0662f; --accent-d:#c24e1d; --accent-bg:#fdeeda;
+        --sage:#7d9b76; --gold:#d9a441;
+        --shadow:0 10px 30px rgba(146,96,45,.10),0 2px 8px rgba(146,96,45,.06);
+      }
+      *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+      html,body{margin:0;padding:0}
+      body{
+        font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+        color:var(--ink); min-height:100dvh; overflow-x:hidden;
+        background:
+          radial-gradient(560px 380px at 85% -60px, #ffe7c2 0%, rgba(255,231,194,0) 70%),
+          radial-gradient(520px 420px at -120px 32%, #fdeeda 0%, rgba(253,238,218,0) 70%),
+          linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+      }
+      .wrap{max-width:520px;margin:0 auto;padding:26px 20px 40px}
+      .screen{display:none}
+      .screen.on{display:block;animation:rise .4s ease both}
+      @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+      @media (prefers-reduced-motion:reduce){.screen.on{animation:none}*{transition:none!important}}
+      .serif{font-family:"Noto Serif SC","Songti SC",serif}
+      button{font-family:inherit}
+      button:focus-visible{outline:3px solid rgba(224,102,47,.5);outline-offset:3px}
+
+      /* ---------- 封面 ---------- */
+      .meta{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:13px;font-weight:700;letter-spacing:.14em}
+      .meta::after{content:"";flex:1;height:1px;background:var(--line)}
+      .meta b{color:var(--accent-d)}
+      h1.title{font-family:"Noto Serif SC","Songti SC",serif;font-weight:900;
+        font-size:clamp(40px,11.5vw,56px);line-height:1.28;margin:20px 0 0;letter-spacing:.01em}
+      h1.title .hl{color:var(--accent);position:relative;white-space:nowrap}
+      h1.title .hl::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;
+        background:rgba(249,199,120,.55);border-radius:99px;z-index:-1}
+      .lede{margin:14px 0 0;font-size:16px;line-height:1.75;color:#6b5540;font-weight:500}
+      .lede b{color:var(--ink)}
+
+      .visual{margin:24px 0 0;background:var(--card);border:1px solid var(--line);
+        border-radius:24px;box-shadow:var(--shadow);padding:20px 18px 14px;text-align:center}
+      .visual svg{width:100%;max-width:320px;height:auto;display:block;margin:0 auto}
+      .visual p{margin:6px 0 4px;font-size:13px;color:var(--soft);font-weight:700;letter-spacing:.1em}
+
+      .blocks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 0}
+      .block{background:var(--card);border:1px solid var(--line);border-radius:20px;
+        padding:16px 16px 14px;box-shadow:var(--shadow)}
+      .block .no{font-family:"Noto Serif SC",serif;font-weight:900;font-size:15px;color:var(--gold);
+        display:flex;align-items:center;justify-content:space-between}
+      .block .no svg{color:var(--accent)}
+      .block h2{font-size:17px;font-weight:900;margin:8px 0 5px}
+      .block p{margin:0;font-size:13.5px;line-height:1.6;color:var(--soft);font-weight:500}
+
+      .btn-main{display:block;width:100%;border:0;cursor:pointer;margin-top:20px;
+        background:linear-gradient(180deg,#ec7a3e,var(--accent));color:#fff;
+        font-size:19px;font-weight:900;letter-spacing:.14em;padding:17px;border-radius:18px;min-height:62px;
+        box-shadow:0 12px 26px rgba(224,102,47,.35),inset 0 1px 0 rgba(255,255,255,.4);
+        transition:transform .12s ease,box-shadow .12s ease}
+      .btn-main:active{transform:translateY(2px);box-shadow:0 6px 16px rgba(224,102,47,.3)}
+      .cover-note{text-align:center;color:var(--soft);font-size:13.5px;font-weight:500;margin:16px 0 0;line-height:1.8}
+      .foot-note{text-align:center;color:#b39a80;font-size:12.5px;margin:22px 0 0;line-height:1.7}
+
+      /* ---------- 答题 ---------- */
+      .stations{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+      .station{text-align:center}
+      .station .bar{height:5px;border-radius:99px;background:#f0e0c6;overflow:hidden}
+      .station .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .4s ease}
+      .station span{display:block;margin-top:7px;font-size:12.5px;font-weight:700;color:#bfa586;letter-spacing:.06em}
+      .station.now span{color:var(--accent-d)}
+      .station.done span{color:var(--sage)}
+      .quiz-card{background:var(--card);border:1px solid var(--line);border-radius:24px;
+        box-shadow:var(--shadow);padding:26px 22px 22px}
+      .q-meta{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+      .q-station{font-size:13px;font-weight:900;letter-spacing:.16em;color:var(--accent-d);
+        background:var(--accent-bg);padding:5px 12px;border-radius:99px}
+      .q-num{font-size:14px;font-weight:700;color:var(--soft)}
+      .q-num b{color:var(--ink);font-size:17px}
+      .q-text{font-family:"Noto Serif SC","Songti SC",serif;font-size:23px;line-height:1.55;
+        font-weight:900;margin:20px 0 22px}
+      .opts{display:grid;gap:11px}
+      .opt{display:flex;align-items:center;gap:13px;text-align:left;width:100%;cursor:pointer;
+        background:#fffaf1;border:1.5px solid var(--line);border-radius:16px;
+        padding:15px 16px;min-height:62px;font-size:15.5px;line-height:1.55;font-weight:500;color:var(--ink);
+        transition:border-color .15s ease,background .15s ease,transform .12s ease}
+      .opt:active{transform:scale(.99)}
+      .opt .letter{flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+        font-weight:900;font-size:14px;background:#f7ead2;color:#a9763f;transition:background .15s,color .15s}
+      .opt.picked{background:var(--accent-bg);border-color:var(--accent)}
+      .opt.picked .letter{background:var(--accent);color:#fff}
+      .quiz-foot{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+      .back-btn{border:1px solid var(--line);background:var(--card);color:#6b5540;cursor:pointer;
+        font-size:14px;font-weight:700;padding:10px 18px;border-radius:99px;min-height:44px}
+      .back-btn[hidden]{visibility:hidden;display:block}
+      .quiz-hint{color:#bfa586;font-size:13px;font-weight:500;margin:0}
+
+      /* ---------- 计算中 ---------- */
+      .calc{text-align:center;padding:96px 10px}
+      .calc .ring{width:92px;height:92px;margin:0 auto 28px;border-radius:50%;
+        border:2px dashed var(--gold);display:grid;place-items:center;
+        font-family:"Noto Serif SC",serif;font-size:38px;font-weight:900;color:var(--accent);
+        background:var(--card);box-shadow:var(--shadow);animation:pulse 1.1s ease-in-out infinite}
+      @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+      .calc p{font-family:"Noto Serif SC",serif;font-size:21px;font-weight:900;margin:0}
+      .calc small{display:block;margin-top:10px;font-size:14px;color:var(--soft);font-weight:500}
+
+      /* ---------- 结果 ---------- */
+      .poster{background:var(--card);border:1px solid var(--line);border-radius:26px;
+        box-shadow:var(--shadow);padding:30px 24px 26px;text-align:center;position:relative;overflow:hidden}
+      .poster::before{content:"";position:absolute;inset:0 0 auto;height:6px;
+        background:linear-gradient(90deg,var(--gold),var(--accent),#d96a7b)}
+      .r-kicker{margin:2px 0 0;font-size:13px;font-weight:900;letter-spacing:.3em;color:var(--soft)}
+      .r-medal{width:78px;height:78px;margin:20px auto 14px;border-radius:50%;display:grid;place-items:center;
+        color:#fff;font-family:"Noto Serif SC",serif;font-size:36px;font-weight:900;
+        box-shadow:0 12px 24px rgba(146,96,45,.25),inset 0 2px 0 rgba(255,255,255,.45)}
+      .r-name{font-family:"Noto Serif SC","Songti SC",serif;font-size:clamp(44px,13vw,58px);
+        font-weight:900;margin:0;line-height:1.2}
+      .r-match{display:inline-flex;align-items:baseline;gap:8px;margin:14px 0 0;
+        background:var(--accent-bg);border-radius:99px;padding:7px 20px 9px;
+        font-size:14px;font-weight:700;color:#9a5a33}
+      .r-match b{font-size:30px;color:var(--accent);line-height:1;font-weight:900}
+      .r-verdict{font-family:"Noto Serif SC",serif;font-size:18.5px;line-height:1.7;font-weight:900;
+        margin:22px 4px 0}
+      .r-desc{font-size:15px;line-height:1.85;color:#6b5540;font-weight:400;margin:14px 2px 0;text-align:left}
+      .r-sub{font-size:14px;color:var(--soft);margin:14px 0 0;font-weight:500}
+      .r-sub b{color:var(--accent-d)}
+      .radar-box{margin:18px auto 0;max-width:310px}
+      .radar-box svg{width:100%;height:auto;display:block}
+      .bars{display:grid;gap:10px;margin:14px 0 0;text-align:left}
+      .bar-row{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700}
+      .bar-row .bn{flex:0 0 52px}
+      .bar-track{flex:1;height:9px;border-radius:99px;background:#f5e8d2;overflow:hidden}
+      .bar-fill{height:100%;border-radius:99px;width:0;transition:width .8s cubic-bezier(.2,1,.4,1)}
+      .bar-row .bp{flex:0 0 40px;text-align:right;color:var(--soft)}
+
+      .sec{text-align:left;margin-top:30px;padding-top:24px;border-top:1px dashed var(--line)}
+      .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+      .sec-head .no{font-family:"Noto Serif SC",serif;font-weight:900;color:var(--gold);font-size:15px}
+      .sec-head h3{font-size:18px;font-weight:900;margin:0}
+      .sec-head span{font-size:12.5px;color:var(--soft);font-weight:500}
+      .habit{font-size:15.5px;line-height:1.85;color:#54402e;margin:0}
+      .habit b{color:var(--accent-d)}
+
+      .map-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      .map-cell{border-radius:18px;padding:16px 15px}
+      .map-cell.think{background:#f7f1e6;border:1px solid var(--line)}
+      .map-cell.fit{background:var(--accent-bg);border:1px solid #f6d3ae}
+      .map-cell h4{margin:0 0 8px;font-size:13px;font-weight:900;letter-spacing:.12em}
+      .map-cell.think h4{color:#a08a6e}
+      .map-cell.fit h4{color:var(--accent-d)}
+      .map-cell p{margin:0;font-size:14.5px;line-height:1.7;font-weight:500;color:#54402e}
+      .map-note{margin:12px 0 0;font-size:13.5px;color:var(--soft);line-height:1.7}
+
+      .money-list{list-style:none;margin:0;padding:0;display:grid;gap:11px;counter-reset:m}
+      .money-list li{display:flex;gap:13px;align-items:flex-start;background:#fffaf1;
+        border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+      .money-list li::before{counter-increment:m;content:counter(m);flex:0 0 30px;width:30px;height:30px;
+        border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:15px;
+        background:var(--accent);margin-top:1px}
+      .money-list b{display:block;font-weight:900;font-size:15.5px;line-height:1.5}
+      .money-list span{color:var(--soft);font-size:13.5px;line-height:1.6}
+      .pitfall{margin-top:12px;background:#fdf6e3;border:1px solid #f0dfae;border-radius:16px;
+        padding:14px 16px;font-size:14.5px;line-height:1.75;color:#7a5c1e}
+      .pitfall b{color:#9a7414}
+
+      .share-box{background:linear-gradient(160deg,#fff6e8,#fdeeda);border:1px solid #f6d3ae;
+        border-radius:18px;padding:18px}
+      .share-box p{margin:0;font-family:"Noto Serif SC",serif;font-size:16.5px;line-height:1.75;font-weight:600}
+      .btn-copy-line{margin-top:14px;border:0;cursor:pointer;background:var(--ink);color:#ffeeda;
+        font-size:14.5px;font-weight:900;letter-spacing:.08em;padding:12px 22px;border-radius:99px;min-height:46px}
+      .btn-copy-line:active{transform:translateY(1px)}
+
+      .result-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+      .btn-ghost{border:1.5px solid var(--line);cursor:pointer;background:var(--card);color:var(--ink);
+        font-size:15.5px;font-weight:900;padding:15px 10px;border-radius:16px;min-height:56px;
+        box-shadow:var(--shadow)}
+      .btn-ghost.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+      .toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+        transform:translate(-50%,14px);z-index:5;background:var(--ink);color:#ffeeda;
+        font-size:14.5px;font-weight:700;padding:12px 22px;border-radius:99px;
+        opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;white-space:nowrap;
+        box-shadow:0 12px 28px rgba(61,43,31,.3)}
+      .toast.show{opacity:1;transform:translate(-50%,0)}
+      @media (min-width:720px){.wrap{padding-top:44px}}
+      @media (max-width:360px){.map-grid{grid-template-columns:1fr}.blocks{grid-template-columns:1fr 1fr}}
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <!-- 封面 -->
+      <section class="screen on" id="screen-cover">
+        <p class="meta"><span><b>12 题</b> · 约 2 分钟</span><span>六种天赋</span></p>
+        <h1 class="title">你适合靠<br /><span class="hl">什么赚钱</span>？</h1>
+        <p class="lede">有人靠手艺，有人靠人脉，有人靠一张嘴。<br />先看清<b>你的天赋位置</b>，再找顺着性子赚钱的路。</p>
+
+        <div class="visual" aria-hidden="true">
+          <svg viewBox="0 0 300 248">
+            <polygon points="150,28 245,83 245,193 150,248 55,193 55,83" fill="#fff6e8" stroke="#ecdcc4" stroke-width="1.5" transform="translate(0,-14)"/>
+            <polygon points="150,66 212,102 212,174 150,210 88,174 88,102" fill="none" stroke="#f0dfc2" stroke-width="1.5" transform="translate(0,-14)"/>
+            <polygon points="150,104 179,121 179,155 150,172 121,155 121,121" fill="none" stroke="#f0dfc2" stroke-width="1.5" transform="translate(0,-14)"/>
+            <polygon points="150,44 228,116 206,196 128,220 74,150 104,66" fill="rgba(224,102,47,.20)" stroke="#e0662f" stroke-width="2.5" stroke-linejoin="round" transform="translate(0,-14)"/>
+            <g font-size="14" font-weight="700" text-anchor="middle" font-family="Noto Sans SC,sans-serif">
+              <text x="150" y="16" fill="#c24e1d">造物者</text>
+              <text x="262" y="82" fill="#c24e6e">连接者</text>
+              <text x="262" y="204" fill="#6d4fc2">洞察者</text>
+              <text x="150" y="244" fill="#0f766e">执行者</text>
+              <text x="38" y="204" fill="#c22e4a">表达者</text>
+              <text x="38" y="82" fill="#2b5fc7">守护者</text>
+            </g>
+          </svg>
+          <p>答完生成你的六维天赋画像</p>
+        </div>
+
+        <div class="blocks">
+          <div class="block">
+            <div class="no">01<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5"/><circle cx="12" cy="12" r="2.6"/></svg></div>
+            <h2>天赋画像</h2><p>六维雷达图，一眼看清强弱</p>
+          </div>
+          <div class="block">
+            <div class="no">02<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="3.2"/><circle cx="16" cy="16" r="3.2"/><path d="M10.5 10.5l3 3"/></svg></div>
+            <h2>模式匹配</h2><p>你是哪一种天赋类型</p>
+          </div>
+          <div class="block">
+            <div class="no">03<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12c3-5 6-7 9-7s6 2 9 7c-3 5-6 7-9 7s-6-2-9-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <h2>行为解读</h2><p>不贴标签，只看习惯动作</p>
+          </div>
+          <div class="block">
+            <div class="no">04<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 9 12l4 3 7-9"/><path d="M15 6h5v5"/></svg></div>
+            <h2>赚钱建议</h2><p>3 条路子 + 1 个避坑提醒</p>
+          </div>
+        </div>
+
+        <button class="btn-main" id="btn-start" type="button">开始测试</button>
+        <p class="cover-note">不用想太久，按第一反应选最像你的那个。<br />选得越诚实，结果越准。</p>
+        <p class="foot-note">结果仅供娱乐参考 · 回答只留在本机，不上传</p>
+      </section>
+
+      <!-- 答题 -->
+      <section class="screen" id="screen-quiz">
+        <div class="stations" id="stations"></div>
+        <div class="quiz-card">
+          <div class="q-meta">
+            <span class="q-station" id="q-station">现状站</span>
+            <span class="q-num"><b id="q-now">1</b> / 12</span>
+          </div>
+          <p class="q-text" id="q-text"></p>
+          <div class="opts" id="opts"></div>
+        </div>
+        <div class="quiz-foot">
+          <button class="back-btn" id="btn-back" type="button">← 上一题</button>
+          <p class="quiz-hint">凭第一感觉选，没有对错</p>
+        </div>
+      </section>
+
+      <!-- 计算中 -->
+      <section class="screen" id="screen-calc">
+        <div class="calc">
+          <div class="ring">¥</div>
+          <p>正在为你算天赋…<small>看看你到底适合靠什么赚钱</small></p>
+        </div>
+      </section>
+
+      <!-- 结果 -->
+      <section class="screen" id="screen-result">
+        <div class="poster">
+          <p class="r-kicker">天赋职业测试 · 你的结果</p>
+          <div class="r-medal" id="r-medal">造</div>
+          <h2 class="r-name" id="r-name">造物者</h2>
+          <p class="r-match">匹配度 <b id="r-match">88%</b></p>
+          <p class="r-verdict" id="r-verdict"></p>
+          <p class="r-desc" id="r-desc"></p>
+          <p class="r-sub" id="r-sub"></p>
+          <div class="radar-box" id="radar-box"></div>
+          <div class="bars" id="bars"></div>
+
+          <div class="sec">
+            <div class="sec-head"><span class="no">01</span><h3>行为解读</h3><span>不定义你，只说习惯</span></div>
+            <p class="habit" id="r-habit"></p>
+          </div>
+
+          <div class="sec">
+            <div class="sec-head"><span class="no">02</span><h3>错位地图</h3><span>你卡住的地方在这</span></div>
+            <div class="map-grid">
+              <div class="map-cell think"><h4>你以为的</h4><p id="r-think"></p></div>
+              <div class="map-cell fit"><h4>其实适合你的</h4><p id="r-fit"></p></div>
+            </div>
+            <p class="map-note">很多时候不是你不行，是路选拧了。顺着右边这条走，会省力很多。</p>
+          </div>
+
+          <div class="sec">
+            <div class="sec-head"><span class="no">03</span><h3>赚钱建议</h3><span>最适合你的 3 种方式</span></div>
+            <ol class="money-list" id="money-list"></ol>
+            <div class="pitfall" id="pitfall"></div>
+          </div>
+
+          <div class="sec">
+            <div class="sec-head"><span class="no">04</span><h3>发给朋友的一句话</h3><span>复制就能发</span></div>
+            <div class="share-box">
+              <p id="r-share"></p>
+              <button class="btn-copy-line" id="btn-copy-line" type="button">复制这句话</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn-ghost primary" id="btn-copy" type="button">复制结果文案</button>
+          <button class="btn-ghost" id="btn-again" type="button">再测一次</button>
+        </div>
+        <p class="foot-note">结果仅供娱乐参考 · 回答只留在本机，不上传<br />截图发给朋友，测测你们是不是天生的赚钱搭子</p>
+      </section>
+
+    </main>
+    <div class="toast" id="toast">已复制，去粘贴分享吧</div>
+
+    <script>
+      // 六型：0造物 1连接 2洞察 3执行 4表达 5守护
+      var TYPES = [
+        { name:"造物者", ch:"造", color:"#c24e1d", grad:"linear-gradient(160deg,#f08a4b,#e0662f)",
+          verdict:"你不是没想法，你是手比嘴快——东西做出来，钱就跟着来了。",
+          desc:"看到别人卖的东西，你第一反应是「这我也能做」；光开会讨论你坐不住，非得亲手试一下才踏实。你的天赋不在说服人，而在把脑子里的东西变成真东西。作品一摆出来，客户自己就找上门了。",
+          habit:"你习惯<b>先动手、再说话</b>：遇到问题不爱争论，直接做个样品出来；闲下来手就痒，总想改造点什么。别人还在想，你已经在做了——这是你最值钱的习惯动作。",
+          think:"要先把产品打磨到完美，才能拿出来卖。",
+          fit:"先做出七成、卖出去，边卖边改。有人买单的作品，才会越做越好。",
+          money:[["卖自己做的成品","手工、食品、工具、模板、素材包……做一次，卖很多次。"],
+                 ["接定制单","别人做不出来的、嫌麻烦的，你来做，报多少你说了算。"],
+                 ["把手艺变成教程","把你会的那套录下来、写下来，让别人花钱跟你学。"]],
+          pitfall:"别一个东西打磨三个月还没上架，也别什么都自己干——累死自己还不赚钱。",
+          share:"我测出来是「造物者」，靠手艺赚钱的那种。你呢？测测你适合靠什么赚钱。" },
+        { name:"连接者", ch:"连", color:"#c24e6e", grad:"linear-gradient(160deg,#e58bb0,#d96a7b)",
+          verdict:"你最大的资产不是存款，是手机里那一长串联系人。",
+          desc:"朋友有事第一个想到你，你也总能想起「谁谁谁正好能帮上忙」。你天生会来事，跟谁都能聊到一块儿去。你的钱不在货里，也不在技术里，在人与人之间——你把两边接上，价值就产生了。",
+          habit:"你习惯<b>先想人、再想事</b>：碰到任何需求，脑子里先过一遍「我认识谁能办」。组局、牵线、传话，你做起来不费劲，还乐在其中。",
+          think:"帮人忙是情分，提钱就伤感情了。",
+          fit:"明码标价、提前讲清规矩。靠谱的介绍值得收费，收了钱反而更长久。",
+          money:[["撮合介绍，收介绍费","帮人对接客户、货源、合作方，成一单抽一单。"],
+                 ["社群团购 / 帮人带货","你说话有人信，推荐什么都有人跟着买。"],
+                 ["帮商家拉客源谈合作","你出面谈成的事，别人磨破嘴皮子也谈不下来。"]],
+          pitfall:"别光热闹不收钱，也别谁的忙都帮——你的时间是最贵的货。",
+          share:"我测出来是「连接者」，靠人脉赚钱的那种。你呢？测测你适合靠什么赚钱。" },
+        { name:"洞察者", ch:"洞", color:"#6d4fc2", grad:"linear-gradient(160deg,#a58be0,#7d5fc9)",
+          verdict:"别人看到热闹，你看到门道——你靠判断力吃饭。",
+          desc:"一件事还没发生，你就先把前因后果想了个遍；别人跟风冲进去的时候，你在旁边算账。你的天赋是看得准、想得透。别人靠力气赚钱，你靠「选对了」赚钱，一次判断顶别人干半年。",
+          habit:"你习惯<b>先算账、再出手</b>：看到机会先问成本、风险、退路；别人兴奋的时候你最冷静。你收集信息、比较选项的样子，看着慢，其实是在避开大坑。",
+          think:"必须研究到十成把握，才能开始行动。",
+          fit:"想清楚七成就出手，剩下三成边干边看。你的判断已经够用了，缺的是下场。",
+          money:[["选品和信息差","找到别人还没发现的好货、好机会，抢先一步占住。"],
+                 ["给人当参谋顾问","帮人分析、避坑、做决定，你的脑子本身就值钱。"],
+                 ["钻研一个小众市场","研究透一个冷门领域，做那个圈子里最懂行的人。"]],
+          pitfall:"想太多、不动手是你最大的坑。分析完，机会都凉了——给自己定个截止时间。",
+          share:"我测出来是「洞察者」，靠眼光赚钱的那种。你呢？测测你适合靠什么赚钱。" },
+        { name:"执行者", ch:"行", color:"#0f766e", grad:"linear-gradient(160deg,#4db8a6,#1a9484)",
+          verdict:"你不怕苦，就怕没方向——目标一明确，你跑得比谁都快。",
+          desc:"说干就干，拖拖拉拉最让你难受；一件事交到你手里，别人就放心了。你的天赋是落地能力，别人停留在「想想」，你已经干出结果了。市场永远缺能把事做成的人，那就是你。",
+          habit:"你习惯<b>先开干、再调整</b>：清单列好就一项项划掉，进度看得见你才安心。催进度、盯交付这些别人嫌烦的事，你干得又快又稳。",
+          think:"只要够努力、够能熬，就一定能赚到钱。",
+          fit:"先选对方向再发力。每月停下来算一次账，确认这事真的赚钱，再加倍投入。",
+          money:[["承包落地型项目","别人出想法你出结果，按交付收费，越干口碑越响。"],
+                 ["跑量型生意","流程跑通、效率拉满，靠量和速度把钱赚出来。"],
+                 ["把流程跑通后放大","先自己干明白，再带人复制，你从干活的变管事的。"]],
+          pitfall:"别用忙碌掩盖方向错误，身体也别透支——那是本钱。",
+          share:"我测出来是「执行者」，靠落地赚钱的那种。你呢？测测你适合靠什么赚钱。" },
+        { name:"表达者", ch:"表", color:"#c22e4a", grad:"linear-gradient(160deg,#ef7d92,#d94a63)",
+          verdict:"你一张嘴、一支笔，就能把普通东西讲得让人想买。",
+          desc:"同样的事，你讲出来就有人爱听；你随手发的东西，总有人点赞转发。你的天赋是把话说到人心坎里。注意力就是钱的入口，而你天生会抓注意力——这是这个时代最贵的本事之一。",
+          habit:"你习惯<b>先表达、再沉淀</b>：有想法就想说出来、写下来、发出去；听众的反应对你来说是燃料。你讲故事、抓重点的本事，是在一次次开口里练出来的。",
+          think:"先攒够粉丝和热度，赚钱是自然而然的事。",
+          fit:"流量来之前先想好卖什么。有产品接住注意力，人气才能变成收入。",
+          money:[["短视频 / 直播带货","镜头前就是你的主场，讲得好，货自己会走。"],
+                 ["写作和文案接单","帮人写故事、写卖点、写脚本，字字都值钱。"],
+                 ["靠内容引流卖货卖课","先聚人气，再把人气变成实实在在的收入。"]],
+          pitfall:"别只追热点、没有自己的招牌。热闹散了，人就走了。",
+          share:"我测出来是「表达者」，靠口才赚钱的那种。你呢？测测你适合靠什么赚钱。" },
+        { name:"守护者", ch:"守", color:"#2b5fc7", grad:"linear-gradient(160deg,#7aa5e8,#4a7fd4)",
+          verdict:"你赚的是信任的钱——客户跟你久了，赶都赶不走。",
+          desc:"答应的事你一定做到，别人把钱和事交给你特别放心。你不爱出风头，但特别靠谱。在这个谁都怕被坑的年代，「靠谱」本身就是最硬的招牌，客户会一个带一个地来。",
+          habit:"你习惯<b>先答应、就做到</b>：细节你记得比谁都清，谁没吃好、谁需要回访，你都惦记着。你不抢话，但你说的话大家都信。",
+          think:"价格低一点、服务多一点，客户才会留下来。",
+          fit:"靠谱也得明码标价。你越便宜别人越不珍惜，敢涨价反而更被信任。",
+          money:[["长期服务，吃复购","服务好一群老客户，他们年年回来，还给你介绍新人。"],
+                 ["口碑转介绍","不用打广告，你的名字就是广告，越久越值钱。"],
+                 ["做细分人群的贴心服务","专服务一类人（老人、宝妈、小店主），做到无可替代。"]],
+          pitfall:"别把所有时间都耗在低价客户身上，留点精力给愿意付钱的人。",
+          share:"我测出来是「守护者」，靠信任赚钱的那种。你呢？测测你适合靠什么赚钱。" }
+      ];
+
+      var STATIONS = [
+        { name:"现状站", hint:"先看看现在的你" },
+        { name:"选择站", hint:"钱和机会摆面前" },
+        { name:"习惯站", hint:"你做事的习惯动作" },
+        { name:"返程站", hint:"带回去想一想" }
+      ];
+
+      // 每题：[题干, [[文案,主型,副型]×4]] 主型+2 副型+1；每站3题
+      var QUESTIONS = [
+        // 现状站
+        { q:"周末突然空出一整天，啥安排都没有，你最想干嘛？", opts:[
+          ["在家捣鼓点东西，改造、手工、做点好吃的",0,3],
+          ["约朋友出来聚聚，热热闹闹聊一天",1,4],
+          ["找个安静地方，研究一个一直好奇的问题",2,5],
+          ["列个清单，把拖了很久的事一件件清掉",3,0]]},
+        { q:"刷手机的时候，哪种内容最容易让你停下来看完？", opts:[
+          ["拆解分析型的：这事背后的门道是……",2,4],
+          ["有故事、有段子的，讲得太有意思了",4,1],
+          ["养生、避坑、生活常识，实用又安心",5,2],
+          ["人情世故、社交局的，看看人家怎么处事",1,5]]},
+        { q:"朋友聚会里，你通常是哪个角色？", opts:[
+          ["组局的那个，人都是你攒起来的",1,3],
+          ["照顾大家的那个，谁没吃好你都惦记",5,1],
+          ["讲故事逗乐的那个，有你在不冷场",4,0],
+          ["安排明白的那个，时间地点全你定",3,2]]},
+        // 选择站
+        { q:"假如手里多了一笔闲钱想拿去生钱，你更倾向？", opts:[
+          ["买工具、进材料，做个产品出来卖",0,3],
+          ["投个小生意，自己跑起来、盯起来",3,1],
+          ["先研究透了再说，哪个方向是真风口",2,4],
+          ["稳妥为主，找个靠谱的路子慢慢增值",5,2]]},
+        { q:"碰到一个赚钱的新机会，你的第一反应是？", opts:[
+          ["先算账：成本多少、风险在哪、能赚多少",2,5],
+          ["先做个样品或小版本，试试水再说",0,3],
+          ["先问问认识的人，这事靠不靠谱、有没有资源",1,2],
+          ["先干起来，干的过程中再调整",3,4]]},
+        { q:"未来五年只能靠一种方式赚钱，你选？", opts:[
+          ["卖自己做出来的东西，越做越精",0,5],
+          ["靠内容和口才吃饭，粉丝越来越多",4,3],
+          ["靠眼光和判断，抓住几次大机会",2,1],
+          ["靠口碑和复购，客户一年比一年多",5,4]]},
+        // 习惯站
+        { q:"一群人一起做事，你最常被推去干哪样？", opts:[
+          ["上台汇报、对外发言，场面你来撑",4,1],
+          ["盯进度、催落地，事情到你这儿不掉链子",3,5],
+          ["对接各方、协调关系，谁跟谁你都熟",1,4],
+          ["把方案做成实物或成品，拿出真东西",0,2]]},
+        { q:"学一个新本事，你更喜欢哪种学法？", opts:[
+          ["直接上手做，做着做着就会了",0,3],
+          ["先把原理搞懂，明白了再动手",2,5],
+          ["照着步骤一遍遍练，练到熟练为止",3,0],
+          ["学完讲给别人听，讲一遍记一辈子",4,1]]},
+        { q:"朋友遇到麻烦，第一时间来找你，你一般会？", opts:[
+          ["二话不说陪着他，力所能及先帮上",5,1],
+          ["先帮他把来龙去脉分析清楚，问题出在哪",2,3],
+          ["想想认识的人里谁能帮上，马上牵线",1,5],
+          ["帮他把话组织好，该怎么说、怎么谈我教你",4,2]]},
+        // 返程站
+        { q:"别人夸你，最常夸的是哪一句？", opts:[
+          ["你这人真靠谱，交给你放心",5,3],
+          ["你人缘真好，哪儿都有熟人",1,4],
+          ["你手真巧 / 脑子真活，总能做出新东西",0,2],
+          ["你说到做到，执行力没话说",3,5]]},
+        { q:"哪种赚钱方式，你干起来最来劲、不觉得累？", opts:[
+          ["对着镜头或写东西，越多人看越兴奋",4,2],
+          ["长期服务一群老客户，越处越亲",5,1],
+          ["目标明确冲业绩，数字涨了就开心",3,0],
+          ["到处见人、谈合作，越聊机会越多",1,4]]},
+        { q:"如果能选一种本事直接满级，你最想要？", opts:[
+          ["一开口就吸引人，话说到人心坎里",4,1],
+          ["让人特别信任，愿意把钱交给你",5,3],
+          ["一眼看穿本质，判断从来不出错",2,0],
+          ["想到什么就能做出来，手到擒来",0,4]]}
+      ];
+
+      var answers = new Array(QUESTIONS.length).fill(-1);
+      var current = 0, lastResult = null, advancing = false;
+      function $(id){ return document.getElementById(id); }
+      function show(id){
+        ["screen-cover","screen-quiz","screen-calc","screen-result"].forEach(function(s){
+          $(s).classList.toggle("on", s===id);
+        });
+        window.scrollTo(0,0);
+      }
+
+      function renderStations(){
+        var cur = Math.floor(current/3);
+        $("stations").innerHTML = STATIONS.map(function(st,i){
+          var done = Math.max(0, Math.min(3, current - i*3));
+          var cls = i===cur ? "now" : (done===3 ? "done" : "");
+          return '<div class="station '+cls+'"><div class="bar"><i style="width:'+(done/3*100)+'%"></i></div><span>'+st.name+"</span></div>";
+        }).join("");
+      }
+
+      function renderQuestion(){
+        var item = QUESTIONS[current], st = STATIONS[Math.floor(current/3)];
+        renderStations();
+        $("q-station").textContent = st.name + " · " + st.hint;
+        $("q-now").textContent = current+1;
+        $("q-text").textContent = item.q;
+        $("btn-back").hidden = current===0;
+        var letters = ["A","B","C","D"];
+        $("opts").innerHTML = item.opts.map(function(o,i){
+          return '<button type="button" class="opt'+(answers[current]===i?" picked":"")+'" data-i="'+i+'"><span class="letter">'+letters[i]+"</span><span>"+o[0]+"</span></button>";
+        }).join("");
+        Array.prototype.forEach.call($("opts").children, function(btn){
+          btn.addEventListener("click", function(){ pick(parseInt(btn.dataset.i,10), btn); });
+        });
+      }
+
+      function pick(i, btn){
+        if(advancing) return;
+        advancing = true;
+        answers[current] = i;
+        Array.prototype.forEach.call($("opts").children, function(b){ b.classList.remove("picked"); });
+        btn.classList.add("picked");
+        renderStations();
+        setTimeout(function(){
+          advancing = false;
+          if(current < QUESTIONS.length-1){ current++; renderQuestion(); }
+          else finish();
+        }, 360);
+      }
+
+      function finish(){
+        show("screen-calc");
+        setTimeout(function(){
+          renderResult();
+          show("screen-result");
+          requestAnimationFrame(function(){ requestAnimationFrame(function(){
+            Array.prototype.forEach.call(document.querySelectorAll(".bar-fill"), function(el){
+              el.style.width = el.dataset.w + "%";
+            });
+          });});
+        }, 1100);
+      }
+
+      function computeScores(){
+        var scores = [0,0,0,0,0,0];
+        answers.forEach(function(a,qi){
+          if(a<0) return;
+          var o = QUESTIONS[qi].opts[a];
+          scores[o[1]] += 2; scores[o[2]] += 1;
+        });
+        return scores;
+      }
+
+      function radarSVG(scores){
+        var cx=150, cy=132, R=88;
+        function pt(i,r){ var a=-Math.PI/2+i*Math.PI/3; return [cx+r*Math.cos(a), cy+r*Math.sin(a)]; }
+        var s="";
+        [1,0.66,0.33].forEach(function(f){
+          var pts=TYPES.map(function(_,i){return pt(i,R*f).join(",");}).join(" ");
+          s+='<polygon points="'+pts+'" fill="'+(f===1?"#fff6e8":"none")+'" stroke="#ecdcc4" stroke-width="1.5"/>';
+        });
+        TYPES.forEach(function(_,i){ var p=pt(i,R);
+          s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#f0dfc2" stroke-width="1.5"/>';
+        });
+        var maxS=Math.max.apply(null,scores.concat([1]));
+        var poly=scores.map(function(v,i){ return pt(i,R*Math.max(0.14,v/Math.max(maxS,14))).join(","); }).join(" ");
+        s+='<polygon points="'+poly+'" fill="rgba(224,102,47,.22)" stroke="#e0662f" stroke-width="2.5" stroke-linejoin="round"/>';
+        scores.forEach(function(v,i){ var p=pt(i,R*Math.max(0.14,v/Math.max(maxS,14)));
+          s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#fff" stroke="#e0662f" stroke-width="2"/>';
+        });
+        TYPES.forEach(function(t,i){ var p=pt(i,R+24);
+          s+='<text x="'+p[0]+'" y="'+(p[1]+5)+'" text-anchor="middle" font-size="14.5" font-weight="700" fill="'+t.color+'">'+t.name+"</text>";
+        });
+        return '<svg viewBox="0 0 300 268" role="img" aria-label="六维天赋雷达图">'+s+"</svg>";
+      }
+
+      function renderResult(){
+        var scores=computeScores();
+        var order=scores.map(function(v,i){return i;}).sort(function(a,b){return scores[b]-scores[a];});
+        var top=order[0], second=order[1], t=TYPES[top];
+        var total=scores.reduce(function(a,b){return a+b;},0)||1;
+        var match=Math.min(97,Math.round(68+scores[top]*1.6));
+
+        $("r-medal").textContent=t.ch;
+        $("r-medal").style.background=t.grad;
+        $("r-name").textContent=t.name;
+        $("r-name").style.color=t.color;
+        $("r-match").textContent=match+"%";
+        $("r-verdict").textContent=t.verdict;
+        $("r-desc").textContent=t.desc;
+        $("r-sub").innerHTML="你的副天赋是 <b>"+TYPES[second].name+"</b>，主副搭配，赚钱路子更宽。";
+        $("radar-box").innerHTML=radarSVG(scores);
+        $("bars").innerHTML=order.map(function(i){
+          var pct=Math.round(scores[i]/total*100);
+          return '<div class="bar-row"><span class="bn" style="color:'+TYPES[i].color+'">'+TYPES[i].name+
+            '</span><div class="bar-track"><div class="bar-fill" data-w="'+Math.max(pct*2.4,4)+
+            '" style="background:'+TYPES[i].grad+'"></div></div><span class="bp">'+pct+"%</span></div>";
+        }).join("");
+        $("r-habit").innerHTML=t.habit;
+        $("r-think").textContent=t.think;
+        $("r-fit").textContent=t.fit;
+        $("money-list").innerHTML=t.money.map(function(m){
+          return "<li><div><b>"+m[0]+"</b><span>"+m[1]+"</span></div></li>";
+        }).join("");
+        $("pitfall").innerHTML="<b>避坑提醒：</b>"+t.pitfall;
+        $("r-share").textContent="“"+t.share+"”";
+        lastResult={type:t,second:TYPES[second],match:match};
+      }
+
+      function toast(msg){
+        var el=$("toast"); el.textContent=msg; el.classList.add("show");
+        setTimeout(function(){ el.classList.remove("show"); },2200);
+      }
+      function copyText(text, okMsg){
+        function done(){ toast(okMsg); }
+        function fallback(){
+          var ta=document.createElement("textarea");
+          ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+          document.body.appendChild(ta); ta.select();
+          try{ document.execCommand("copy"); done(); }
+          catch(e){ toast("复制没成功，截图发也一样"); }
+          document.body.removeChild(ta);
+        }
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(done,fallback);
+        } else fallback();
+      }
+
+      $("btn-start").addEventListener("click",function(){
+        current=0; answers=new Array(QUESTIONS.length).fill(-1);
+        renderQuestion(); show("screen-quiz");
+      });
+      $("btn-back").addEventListener("click",function(){
+        if(current>0 && !advancing){ current--; renderQuestion(); }
+      });
+      $("btn-again").addEventListener("click",function(){
+        current=0; answers=new Array(QUESTIONS.length).fill(-1);
+        show("screen-cover");
+      });
+      $("btn-copy-line").addEventListener("click",function(){
+        if(lastResult) copyText(lastResult.type.share,"已复制这句话，去发给朋友吧");
+      });
+      $("btn-copy").addEventListener("click",function(){
+        if(!lastResult) return;
+        var t=lastResult.type;
+        copyText("【天赋职业测试】我测出来是「"+t.name+"」，匹配度 "+lastResult.match+"%！\n"+
+          t.verdict+"\n适合我的赚钱方式："+t.money.map(function(m){return m[0];}).join("、")+
+          "。\n你也来测测，看看你适合靠什么赚钱？","已复制，去粘贴分享吧");
+      });
+    </script>
+  </body>
+</html>
